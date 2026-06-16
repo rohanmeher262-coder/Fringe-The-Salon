@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fringe The Salon · Luxury Unisex</title>
+  <!-- Google Fonts: Playfair Display + Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <!-- Font Awesome 6 (free icons) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <!-- Swiper CSS for carousels -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+  <style>
+    /* ----- RESET & BASE ----- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      background: #0b0a0a;
+      color: #f5ede4;
+      font-family: 'Poppins', sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, h4, .heading-font {
+      font-family: 'Playfair Display', serif;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    section {
+      padding: 90px 0;
+      position: relative;
+    }
+    .gold-accent {
+      color: #d4af37;
+    }
+    .bg-dark {
+      background: #0b0a0a;
+    }
+    .bg-light {
+      background: #1a1717;
+    }
+    .bg-beige {
+      background: #d9cdbc;
+      color: #1a1717;
+    }
+    .btn {
+      display: inline-block;
+      padding: 14px 42px;
+      border-radius: 50px;
+      font-weight: 500;
+      text-decoration: none;
+      letter-spacing: 0.06em;
+      transition: all 0.3s ease;
+      border: 1px solid transparent;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: #d4af37;
+      color: #0b0a0a;
+      border-color: #d4af37;
+    }
+    .btn-primary:hover {
+      background: #c4a030;
+      border-color: #c4a030;
+      transform: scale(1.02);
+      box-shadow: 0 8px 30px rgba(212, 175, 55, 0.3);
+    }
+    .btn-outline {
+      background: transparent;
+      color: #f5ede4;
+      border-color: #d4af37;
+    }
+    .btn-outline:hover {
+      background: #d4af37;
+      color: #0b0a0a;
+      transform: scale(1.02);
+    }
+    .section-title {
+      font-size: 3.1rem;
+      margin-bottom: 20px;
+      line-height: 1.2;
+    }
+    .section-sub {
+      font-weight: 300;
+      letter-spacing: 0.1em;
+      color: #d4af37;
+      text-transform: uppercase;
+      font-size: 0.9rem;
+      margin-bottom: 8px;
+    }
+    /* floating book */
+    .float-book {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      z-index: 999;
+      background: #d4af37;
+      color: #0b0a0a;
+      border-radius: 60px;
+      padding: 16px 30px;
+      box-shadow: 0 10px 40px rgba(212, 175, 55, 0.4);
+      font-weight: 600;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: all 0.3s ease;
+      border: none;
+      font-family: 'Poppins', sans-serif;
+      font-size: 1rem;
+    }
+    .float-book i {
+      font-size: 1.3rem;
+    }
+    .float-book:hover {
+      transform: translateY(-4px) scale(1.03);
+      background: #c4a030;
+      box-shadow: 0 15px 45px rgba(212, 175, 55, 0.5);
+    }
+    /* scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 0.8s ease;
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    /* ----- HERO (full screen video fallback image) ----- */
+    .hero {
+      height: 100vh;
+      min-height: 700px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+      background: url('https://images.unsplash.com/photo-1560066984-138dadb4c035?q=80&w=2070&auto=format&fit=crop') center/cover no-repeat;
+      background-attachment: fixed;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.55);
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 900px;
+      padding: 0 20px;
+    }
+    .hero-content h1 {
+      font-size: 4.8rem;
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 20px;
+      text-shadow: 0 4px 30px rgba(0,0,0,0.4);
+    }
+    .hero-content p {
+      font-size: 1.3rem;
+      font-weight: 300;
+      margin-bottom: 40px;
+      letter-spacing: 0.05em;
+      opacity: 0.9;
+    }
+    .hero-btns {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    /* ----- ABOUT ----- */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+    .about-img {
+      background: #2a2520;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 30px 50px rgba(0,0,0,0.7);
+      height: 400px;
+      background: url('https://images.unsplash.com/photo-1585747860715-2ba37e788b70?q=80&w=2070&auto=format&fit=crop') center/cover;
+    }
+    /* ----- SERVICES cards ----- */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 28px;
+      margin-top: 40px;
+    }
+    .service-card {
+      background: #1a1717;
+      border-radius: 20px;
+      overflow: hidden;
+      transition: all 0.4s ease;
+      border: 1px solid #2f2a24;
+      position: relative;
+      cursor: default;
+    }
+    .service-card:hover {
+      transform: translateY(-10px);
+      border-color: #d4af37;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+    }
+    .service-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      display: block;
+    }
+    .service-card .info {
+      padding: 20px 20px 25px;
+    }
+    .service-card h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      color: #f5ede4;
+    }
+    /* ----- GALLERY (masonry) ----- */
+    .gallery-masonry {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-auto-rows: 200px;
+      gap: 16px;
+      margin-top: 30px;
+    }
+    .gallery-masonry .item {
+      border-radius: 16px;
+      overflow: hidden;
+      background: #2a2520;
+      transition: 0.3s ease;
+      background-size: cover;
+      background-position: center;
+      cursor: pointer;
+      position: relative;
+    }
+    .gallery-masonry .item:hover {
+      transform: scale(1.02);
+      box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+    }
+    .gallery-masonry .item:nth-child(1) { grid-row: span 2; background-image: url('https://images.unsplash.com/photo-1562322140-8baeececf3df?q=80&w=2069&auto=format&fit=crop'); }
+    .gallery-masonry .item:nth-child(2) { background-image: url('https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?q=80&w=2070&auto=format&fit=crop'); }
+    .gallery-masonry .item:nth-child(3) { background-image: url('https://images.unsplash.com/photo-1522338140262-f46f5913618a?q=80&w=2070&auto=format&fit=crop'); }
+    .gallery-masonry .item:nth-child(4) { grid-row: span 2; background-image: url('https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?q=80&w=2070&auto=format&fit=crop'); }
+    .gallery-masonry .item:nth-child(5) { background-image: url('https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?q=80&w=2070&auto=format&fit=crop'); }
+    .gallery-masonry .item:nth-child(6) { background-image: url('https://images.unsplash.com/photo-1633681926022-84c23e8cb6d6?q=80&w=2070&auto=format&fit=crop'); }
+    .gallery-masonry .item:nth-child(7) { background-image: url('https://images.unsplash.com/photo-1595475207225-428b62bda831?q=80&w=2070&auto=format&fit=crop'); }
+    .gallery-masonry .item:nth-child(8) { grid-column: span 2; background-image: url('https://images.unsplash.com/photo-1522338242992-e1a54906a8da?q=80&w=2070&auto=format&fit=crop'); }
+    .gallery-masonry .item:nth-child(9) { background-image: url('https://images.unsplash.com/photo-1600948836101-f9ffda59d250?q=80&w=2036&auto=format&fit=crop'); }
+    .gallery-masonry .item:nth-child(10) { background-image: url('https://images.unsplash.com/photo-1560869713-7d0a2943084e?q=80&w=2070&auto=format&fit=crop'); }
+    .gallery-masonry .item:nth-child(11) { background-image: url('https://images.unsplash.com/photo-1580618672591-eb180b1a973f?q=80&w=2069&auto=format&fit=crop'); }
+    .gallery-masonry .item:nth-child(12) { background-image: url('https://images.unsplash.com/photo-1562322140-8baeececf3df?q=80&w=2069&auto=format&fit=crop'); }
+
+    /* ----- TESTIMONIALS (swiper) ----- */
+    .testi-swiper .swiper-slide {
+      background: #1a1717;
+      padding: 35px 30px;
+      border-radius: 24px;
+      border: 1px solid #2f2a24;
+      height: auto;
+    }
+    .testi-swiper .swiper-slide i {
+      color: #d4af37;
+      font-size: 2.2rem;
+      margin-bottom: 12px;
+    }
+    .testi-swiper .swiper-slide p {
+      font-style: italic;
+      font-weight: 300;
+    }
+    /* team */
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 30px;
+      margin-top: 30px;
+    }
+    .team-card {
+      background: #1a1717;
+      border-radius: 20px;
+      padding: 20px 15px 25px;
+      text-align: center;
+      transition: 0.3s;
+      border: 1px solid #2f2a24;
+    }
+    .team-card:hover {
+      border-color: #d4af37;
+      transform: translateY(-6px);
+    }
+    .team-card .avatar {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: #2a2520;
+      margin: 0 auto 15px;
+      background-size: cover;
+      background-position: top;
+      border: 3px solid #d4af37;
+    }
+    /* booking */
+    .booking-form {
+      background: #1a1717;
+      padding: 50px 40px;
+      border-radius: 30px;
+      max-width: 700px;
+      margin: 0 auto;
+      border: 1px solid #2f2a24;
+    }
+    .booking-form input, .booking-form select, .booking-form textarea {
+      width: 100%;
+      padding: 14px 18px;
+      background: #0b0a0a;
+      border: 1px solid #2f2a24;
+      border-radius: 40px;
+      color: #f5ede4;
+      font-family: 'Poppins', sans-serif;
+      margin-bottom: 16px;
+      transition: 0.3s;
+    }
+    .booking-form input:focus, .booking-form select:focus, .booking-form textarea:focus {
+      outline: none;
+      border-color: #d4af37;
+      box-shadow: 0 0 0 3px rgba(212,175,55,0.2);
+    }
+    .booking-form textarea { border-radius: 20px; resize: vertical; }
+    /* footer */
+    .footer {
+      background: #0b0a0a;
+      padding: 60px 0 30px;
+      border-top: 1px solid #1f1b18;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 40px;
+    }
+    .footer h4 { color: #d4af37; margin-bottom: 20px; }
+    .footer a { color: #b0a79a; text-decoration: none; transition: 0.3s; display: inline-block; margin-bottom: 8px; }
+    .footer a:hover { color: #d4af37; }
+    .social-icons a {
+      font-size: 1.4rem;
+      margin-right: 18px;
+      color: #b0a79a;
+    }
+    .social-icons a:hover { color: #d4af37; }
+    /* responsive */
+    @media (max-width: 992px) {
+      .about-grid { grid-template-columns: 1fr; gap: 30px; }
+      .hero-content h1 { font-size: 3.6rem; }
+      .section-title { font-size: 2.6rem; }
+      .gallery-masonry { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 576px) {
+      .hero-content h1 { font-size: 2.6rem; }
+      .hero-btns .btn { padding: 12px 28px; }
+      .float-book { padding: 12px 20px; font-size: 0.9rem; }
+      .booking-form { padding: 30px 20px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- FLOATING BOOK -->
+  <a href="#booking" class="float-book"><i class="fas fa-calendar-check"></i> Book Appointment</a>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <h1>Redefining Beauty <br><span class="gold-accent">with Luxury & Expertise</span></h1>
+      <p>Experience premium salon services tailored to your unique style.</p>
+      <div class="hero-btns">
+        <a href="#booking" class="btn btn-primary">Book Appointment</a>
+        <a href="#services" class="btn btn-outline">Explore Services</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="bg-dark" id="about">
+    <div class="container reveal">
+      <div class="about-grid">
+        <div>
+          <span class="section-sub">— Our story</span>
+          <h2 class="section-title">Where <span class="gold-accent">Luxury</span> meets <br>expertise</h2>
+          <p style="margin: 20px 0; font-weight: 300;">At Fringe The Salon, we blend international standards with warm Indian hospitality. Our commitment to hygiene, premium products, and personalized consultations ensures every client leaves radiant.</p>
+          <p style="font-weight: 300;">Located in Jayadev Vihar, Bhubaneswar, we are proud to be Odisha's destination for world-class beauty experiences.</p>
+          <div style="margin-top: 30px; display: flex; gap: 8px; flex-wrap: wrap;">
+            <span style="background: #d4af37; color: #0b0a0a; padding: 6px 18px; border-radius: 50px; font-weight: 500;">4.7 ★</span>
+            <span style="border: 1px solid #d4af37; padding: 6px 18px; border-radius: 50px;">229 reviews</span>
+          </div>
+        </div>
+        <div class="about-img" style="background-image: url('https://images.unsplash.com/photo-1560066984-138dadb4c035?q=80&w=2070&auto=format&fit=crop');"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="bg-light" id="services">
+    <div class="container reveal">
+      <span class="section-sub">— Services</span>
+      <h2 class="section-title">Premium <span class="gold-accent">Beauty</span> Collections</h2>
+      <div class="services-grid">
+        <div class="service-card"><img src="https://images.unsplash.com/photo-1560869713-7d0a2943084e?q=80&w=2070&auto=format&fit=crop" alt="hair"><div class="info"><h4>Haircut & Styling</h4></div></div>
+        <div class="service-card"><img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?q=80&w=2070&auto=format&fit=crop" alt="facial"><div class="info"><h4>Skin & Facial</h4></div></div>
+        <div class="service-card"><img src="https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?q=80&w=2070&auto=format&fit=crop" alt="nails"><div class="info"><h4>Nail Art & Extensions</h4></div></div>
+        <div class="service-card"><img src="https://images.unsplash.com/photo-1522338242992-e1a54906a8da?q=80&w=2070&auto=format&fit=crop" alt="makeup"><div class="info"><h4>Bridal & Makeup</h4></div></div>
+        <div class="service-card"><img src="https://images.unsplash.com/photo-1580618672591-eb180b1a973f?q=80&w=2069&auto=format&fit=crop" alt="men"><div class="info"><h4>Men’s Grooming</h4></div></div>
+        <div class="service-card"><img src="https://images.unsplash.com/photo-1600948836101-f9ffda59d250?q=80&w=2036&auto=format&fit=crop" alt="spa"><div class="info"><h4>Spa & Wellness</h4></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY (masonry) -->
+  <section class="bg-dark" id="gallery">
+    <div class="container reveal">
+      <span class="section-sub">— Portfolio</span>
+      <h2 class="section-title">Visual <span class="gold-accent">Storytelling</span></h2>
+      <div class="gallery-masonry">
+        <div class="item"></div><div class="item"></div><div class="item"></div><div class="item"></div>
+        <div class="item"></div><div class="item"></div><div class="item"></div><div class="item"></div>
+        <div class="item"></div><div class="item"></div><div class="item"></div><div class="item"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY CHOOSE US -->
+  <section class="bg-light" id="why">
+    <div class="container reveal">
+      <span class="section-sub">— Why choose us</span>
+      <h2 class="section-title">The <span class="gold-accent">Fringe</span> difference</h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px,1fr)); gap: 30px; margin-top: 40px;">
+        <div style="text-align:center"><i class="fas fa-star" style="font-size:2.5rem;color:#d4af37;"></i><h4>4.7 ★ Rating</h4><p style="font-weight:300;">229+ reviews</p></div>
+        <div style="text-align:center"><i class="fas fa-user-md" style="font-size:2.5rem;color:#d4af37;"></i><h4>Experts</h4><p style="font-weight:300;">10+ years avg</p></div>
+        <div style="text-align:center"><i class="fas fa-leaf" style="font-size:2.5rem;color:#d4af37;"></i><h4>Premium Products</h4><p style="font-weight:300;">Luxury brands</p></div>
+        <div style="text-align:center"><i class="fas fa-spa" style="font-size:2.5rem;color:#d4af37;"></i><h4>Hygiene</h4><p style="font-weight:300;">Sterilized tools</p></div>
+        <div style="text-align:center"><i class="fas fa-hand-holding-heart" style="font-size:2.5rem;color:#d4af37;"></i><h4>Personalized</h4><p style="font-weight:300;">Tailored consults</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS (swiper) -->
+  <section class="bg-dark" id="testimonials">
+    <div class="container reveal">
+      <span class="section-sub">— Testimonials</span>
+      <h2 class="section-title">Client <span class="gold-accent">Stories</span></h2>
+      <div class="swiper testi-swiper" style="padding:20px 0 40px;">
+        <div class="swiper-wrapper">
+          <div class="swiper-slide"><i class="fas fa-quote-left"></i><p>"Absolutely flawless! The team at Fringe made me feel like a queen."</p><h4>— Ananya S.</h4></div>
+          <div class="swiper-slide"><i class="fas fa-quote-left"></i><p>"Best salon in Bhubaneswar. Luxury, hygiene, and talent all in one."</p><h4>— Rohan M.</h4></div>
+          <div class="swiper-slide"><i class="fas fa-quote-left"></i><p>"My bridal makeup was beyond perfect. Thank you Fringe!"</p><h4>— Priya K.</h4></div>
+          <div class="swiper-slide"><i class="fas fa-quote-left"></i><p>"The keratin treatment transformed my hair. Highly recommend."</p><h4>— Sneha R.</h4></div>
+        </div>
+        <div class="swiper-pagination"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEAM -->
+  <section class="bg-light" id="team">
+    <div class="container reveal">
+      <span class="section-sub">— Meet our experts</span>
+      <h2 class="section-title">The <span class="gold-accent">Artisans</span></h2>
+      <div class="team-grid">
+        <div class="team-card"><div class="avatar" style="background-image:url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=1974&auto=format&fit=crop');"></div><h4>Arjun Das</h4><p>Creative Director</p><p style="font-weight:300;">12 years</p></div>
+        <div class="team-card"><div class="avatar" style="background-image:url('https://images.unsplash.com/photo-1580489944761-15a19d654956?q=80&w=1961&auto=format&fit=crop');"></div><h4>Maya Sen</h4><p>Makeup Artist</p><p style="font-weight:300;">9 years</p></div>
+        <div class="team-card"><div class="avatar" style="background-image:url('https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?q=80&w=2070&auto=format&fit=crop');"></div><h4>Ravi Kumar</h4><p>Hair Specialist</p><p style="font-weight:300;">14 years</p></div>
+        <div class="team-card"><div class="avatar" style="background-image:url('https://images.unsplash.com/photo-1489424731084-a5d8b219a5bb?q=80&w=1974&auto=format&fit=crop');"></div><h4>Neha Patel</h4><p>Nail Artist</p><p style="font-weight:300;">7 years</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOOKING -->
+  <section class="bg-dark" id="booking">
+    <div class="container reveal">
+      <span class="section-sub">— Reserve</span>
+      <h2 class="section-title">Book Your <span class="gold-accent">Luxury</span> Experience</h2>
+      <div class="booking-form">
+        <form>
+          <input type="text" placeholder="Full Name" required>
+          <input type="tel" placeholder="Phone Number" required>
+          <input type="email" placeholder="Email Address">
+          <select><option>Haircut</option><option>Facial</option><option>Nail Art</option><option>Bridal Makeup</option><option>Men's Grooming</option><option>Spa Massage</option></select>
+          <input type="date" placeholder="Preferred Date">
+          <input type="time" placeholder="Preferred Time">
+          <textarea rows="3" placeholder="Additional notes or requests"></textarea>
+          <button class="btn btn-primary" style="width:100%; justify-content:center;">Book Your Luxury Experience</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOCATION -->
+  <section class="bg-light" id="location">
+    <div class="container reveal">
+      <span class="section-sub">— Visit us</span>
+      <h2 class="section-title">Find <span class="gold-accent">Fringe</span></h2>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:center;">
+        <div>
+          <p style="font-weight:300; margin-bottom:10px;"><i class="fas fa-map-pin gold-accent"></i> 4762, 7RX7+7PP, Biju Pattnaik College Rd,<br>beside Kalinga Fitness, Jayadev Vihar,<br>Bhubaneswar, Odisha 751013</p>
+          <p style="font-weight:300;"><i class="fas fa-clock gold-accent"></i> Open daily · closes 9:00 PM</p>
+          <a href="#" class="btn btn-primary" style="margin-top:20px;"><i class="fas fa-directions"></i> Get Directions</a>
+        </div>
+        <div style="background:#1a1717; border-radius:20px; height:200px; display:flex; align-items:center; justify-content:center; border:1px solid #2f2a24;">
+          <i class="fas fa-map" style="font-size:3rem; color:#d4af37; opacity:0.6;"></i> <span style="margin-left:10px;">Interactive Map</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div><h4>Fringe The Salon</h4><p style="font-weight:300;">Premium unisex beauty destination in Bhubaneswar.</p></div>
+        <div><h4>Quick Links</h4><a href="#home">Home</a><a href="#services">Services</a><a href="#gallery">Gallery</a><a href="#booking">Book</a></div>
+        <div><h4>Services</h4><a href="#">Hair</a><a href="#">Skin</a><a href="#">Nails</a><a href="#">Makeup</a><a href="#">Men</a></div>
+        <div><h4>Contact</h4><a href="#"><i class="fas fa-phone"></i> +91 98765 43210</a><a href="#"><i class="fas fa-envelope"></i> hello@fringethesalon.com</a><div class="social-icons"><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-facebook"></i></a><a href="#"><i class="fab fa-youtube"></i></a></div></div>
+      </div>
+      <hr style="border-color:#1f1b18; margin:30px 0 20px;">
+      <p style="text-align:center; font-size:0.9rem; opacity:0.6;">© 2026 Fringe The Salon · Luxury Redefined</p>
+    </div>
+  </footer>
+
+  <!-- Swiper JS -->
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script>
+    // init swiper
+    new Swiper('.testi-swiper', {
+      loop: true,
+      autoplay: { delay: 4500, disableOnInteraction: false },
+      pagination: { el: '.swiper-pagination', clickable: true },
+      slidesPerView: 1,
+      breakpoints: { 768: { slidesPerView: 2 } }
+    });
+
+    // scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+        }
+      });
+    }, { threshold: 0.15 });
+    reveals.forEach(el => observer.observe(el));
+  </script>
+  <!-- schema (local business) -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BeautySalon",
+      "name": "Fringe The Salon",
+      "image": "https://images.unsplash.com/photo-1560066984-138dadb4c035?q=80&w=2070&auto=format&fit=crop",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "4762, 7RX7+7PP, Biju Pattnaik College Rd, beside Kalinga Fitness",
+        "addressLocality": "Jayadev Vihar",
+        "addressRegion": "Odisha",
+        "postalCode": "751013",
+        "addressCountry": "IN"
+      },
+      "geo": { "@type": "GeoCoordinates", "latitude": "20.2961", "longitude": "85.8245" },
+      "url": "https://fringethesalon.com",
+      "telephone": "+919876543210",
+      "priceRange": "₹₹₹",
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "4.7",
+        "reviewCount": "229"
+      },
+      "openingHoursSpecification": {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
+        "closes": "21:00"
+      }
+    }
+  </script>
+</body>
+</html>
